@@ -1,0 +1,18 @@
+[project]
+name = "agent"
+version = "0.1.0"
+description = "Agent architect study project - Phase 0 streaming chat service"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.0",
+    "openai>=1.60.0",
+    "pydantic-settings>=2.7.0",
+    "redis>=5.2.0",
+    "uvicorn[standard]>=0.34.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.0",
+    "pytest>=8.3.0",
+]
