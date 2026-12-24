@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Phase 0 · SSE 流式对话与 Token 观测台</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Phase 0 · 流式对话验证台</h1>
+        <span class="badge">FastAPI + SSE + Redis</span>
+      </div>
+      <div class="session-controls">
+        <label class="field">
+          <span>Session ID</span>
+          <input id="sessionIdInput" type="text" value="demo-01" placeholder="输入会话 ID" />
+        </label>
+        <button id="loadHistoryBtn" class="btn btn-secondary" title="调用 GET /chat/{session_id}/history">加载 Redis 历史</button>
+        <button id="clearSessionBtn" class="btn btn-danger" title="调用 DELETE /chat/{session_id}">清空会话</button>
+      </div>
+    </header>
+
+    <!-- 主体两栏 -->
+    <main class="workspace">
+      <!-- 左侧：聊天区 -->
+      <section class="chat-panel">
+        <details class="system-prompt-box">
+          <summary>System Prompt（仅新建会话第 1 轮生效，点击展开）</summary>
+          <textarea id="systemPromptInput" rows="2" placeholder="留空则使用后端默认系统提示词"></textarea>
+        </details>
+
+        <div id="messagesContainer" class="messages">
+          <div class="empty-state">
+            <p>发送一条消息开始多轮 SSE 流式测试</p>
+            <p class="sub">可随时点击右上角「加载 Redis 历史」或刷新页面验证持久化，或生成中途点「停止」验证不会写入脏历史。</p>
+          </div>
+        </div>
+
+        <form id="chatForm" class="composer">
+          <textarea
+            id="messageInput"
+            rows="2"
+            placeholder="输入消息（Enter 发送，Shift + Enter 换行）..."
+            required
+          ></textarea>
+          <div class="composer-actions">
+            <button id="sendBtn" type="submit" class="btn btn-primary">发送</button>
+            <button id="stopBtn" type="button" class="btn btn-warning" disabled>停止生成</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 右侧：Token / 成本 / SSE 协议观测面板 -->
+      <aside class="telemetry-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2>会话成本与 Token 统计</h2>
+            <button id="copyLogBtn" class="btn btn-xs btn-secondary">复制 Q7 日志</button>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span class="kpi-label">总轮次</span>
+              <strong id="kpiTurns">0</strong>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">累计 Input</span>
+              <strong id="kpiInput">0</strong>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">累计 Output</span>
+              <strong id="kpiOutput">0</strong>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">累计费用</span>
+              <strong id="kpiCost">¥0.000000</strong>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="metrics-table">
+              <thead>
+                <tr>
+                  <th>轮次</th>
+                  <th>Input</th>
+                  <th>Hit / Miss</th>
+                  <th>Output</th>
+                  <th>费用</th>
+                  <th>耗时</th>
+                </tr>
+              </thead>
+              <tbody id="metricsBody">
+                <tr class="placeholder-row">
+                  <td colspan="6">发送消息后，每轮 usage 会记录在这里</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card sse-card">
+          <div class="card-header">
+            <h2>原始 SSE 事件流</h2>
+            <button id="clearSseBtn" class="btn btn-xs btn-secondary">清空日志</button>
+          </div>
+          <pre id="sseLog" class="sse-log">等待 SSE 连接...</pre>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
