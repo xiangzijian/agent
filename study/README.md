@@ -1,0 +1,20 @@
+# 学习记录
+
+**当前练习**　[第 2 周 · M1 把工具结果交回模型](phase-01/week-02/02-m1-tool-results.md)　待作答
+
+打开答题页，直接在每题下方填写。保存后在聊天里说“答完了”或“先看 T1～T3”即可。原始答案保留在原页，批改意见另附。
+
+[错题集](mistakes.md) · [26 周计划](../agent-architect-study-plan.md) · [学习协作规则](../agent.md)
+
+## 阶段一 · 工具调用与职责划分
+
+### 第 2 周
+
+- [01 · M1 工具调用预测](phase-01/week-02/01-m1-prediction.md)　[预测已批改](phase-01/week-02/01-m1-prediction.md#反馈与实测对照)，待模型实测
+- [02 · M1 把工具结果交回模型](phase-01/week-02/02-m1-tool-results.md)
+- [讨论笔记与待验证问题](phase-01/week-02/notes.md)
+- [阶段一计划与题库](../phase1-study-plan.md)
+
+## 阶段零 · 多轮对话与用量
+
+- [原始自测与两组实测日志](../phase0-checkpoint.md)
