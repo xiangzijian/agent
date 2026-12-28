@@ -12,8 +12,9 @@
 
 ### 第 2 周
 
-- [01 · M1 工具调用预测](phase-01/week-02/01-m1-prediction.md)　[预测已批改](phase-01/week-02/01-m1-prediction.md#反馈与实测对照)，待模型实测
+- [01 · M1 工具调用预测](phase-01/week-02/01-m1-prediction.md)　[预测已批改](phase-01/week-02/01-m1-prediction.md#反馈与实测对照)，[T2 首轮已实测](phase-01/week-02/notes.md#t2-首轮实测与升级风险)，待完整往返
 - [02 · M1 把工具结果交回模型](phase-01/week-02/02-m1-tool-results.md)
+- [非流式演示与运行方法](phase-01/week-02/notes.md#m1--非流式工具调用演示) · [实验脚本](../lab1_tool_call.py)
 - [讨论笔记与待验证问题](phase-01/week-02/notes.md)
 - [阶段一计划与题库](../phase1-study-plan.md)
 
