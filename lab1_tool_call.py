@@ -7,7 +7,7 @@ from openai.types.chat import ChatCompletionMessage
 
 from tools import TOOLS, execute_tool
 
-DEFAULT_QUESTION = "main.py 有多大？"
+DEFAULT_QUESTION = "main.py 和不存在的 missing_demo.py 合计多大？"
 MAX_ROUNDS = 5
 MAX_TOOL_CALLS = 8
 
