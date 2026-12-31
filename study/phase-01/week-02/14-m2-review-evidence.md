@@ -30,7 +30,30 @@
 
 可以这样回复同事：“原会话还有历史时，修改输入框不会替换已有的系统提示词。浏览器发送了新值，但后端只在历史为空时加入它。”
 
-后端可以事先知道这类问题需要检查哪几个入口，直接提供相关代码。也可以让模型看到第一处命中后，自己沿字段名继续查。两种方式都能得到上面的答案，维护工作和遗漏风险不同。
+### 在哪一步能看出工具设计的影响
+
+我在当前仓库里按 `system_prompt` 搜了一遍。假设搜索工具只给模型返回命中行，其中与赋值有关的两行是：
+
+```text
+frontend/app.js:182  if (sysPrompt) payload.system_prompt = sysPrompt;
+main.py:78           "content": req.system_prompt or DEFAULT_SYSTEM_PROMPT,
+```
+
+即使模型把这两个位置都引用对了，仍然看不出**什么时候执行第 78 行**。继续读同一个函数，才看到控制它的条件：
+
+```python
+history = await history_store.get_messages(req.session_id)
+messages = list(history)
+if not messages:
+    messages.append(
+        {
+            "role": "system",
+            "content": req.system_prompt or DEFAULT_SYSTEM_PROMPT,
+        }
+    )
+```
+
+关键的 `if not messages` 没有出现搜索词。让后端直接附上所在函数，模型第一轮就能看到条件，但每个命中都可能带来额外内容。只返回命中行，由模型决定读哪段，能跳过无关代码，也可能在第 78 行就停止。这里核对了搜索结果和源码，模型会不会提前停止留到第 3 周实测。
 
 ## 换到游戏项目
 
